@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 Ultra-Scale Execution Engine — Trillion-Level Revenue System</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  * { font-family: 'Inter', sans-serif; box-sizing: border-box; }
+  body { background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%); color: #e2e8f0; min-height: 100vh; }
+  
+  .glass { background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  .glass-dark { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.05); }
+  
+  .gradient-text { background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 50%, #ec4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .gradient-bg { background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%); }
+  .gradient-success { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+  
+  @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(6, 182, 212, 0.3); } 50% { box-shadow: 0 0 40px rgba(6, 182, 212, 0.6); } }
+  @keyframes check-pop { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+  
+  .animate-slide-in { animation: slideIn 0.4s ease-out forwards; }
+  .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+  .check-pop { animation: check-pop 0.3s ease-out forwards; }
+  
+  .tab-btn { transition: all 0.3s; position: relative; }
+  .tab-btn.active { background: linear-gradient(135deg, rgba(6, 182, 212, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%); color: #06b6d4; border-left: 3px solid #06b6d4; }
+  
+  .task-item { transition: all 0.3s; }
+  .task-item.completed { opacity: 0.6; }
+  .task-item.completed .task-text { text-decoration: line-through; color: #64748b; }
+  
+  .suggestion-card { border-left: 4px solid #8b5cf6; transition: all 0.3s; }
+  .suggestion-card:hover { transform: translateX(4px); border-left-color: #06b6d4; }
+  
+  .revenue-tick { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #10b981; color: white; font-size: 12px; margin-left: 8px; }
+  
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #0a0e27; }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  
+  .calendar-day { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer; transition: all 0.2s; position: relative; }
+  .calendar-day:hover { background: rgba(6, 182, 212, 0.1); }
+  .calendar-day.has-task::after { content: ''; position: absolute; bottom: 4px; width: 6px; height: 6px; border-radius: 50%; background: #06b6d4; }
+  .calendar-day.today { background: rgba(6, 182, 212, 0.2); border: 2px solid #06b6d4; }
+  
+  .innovation-card { background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%); border: 1px solid rgba(139, 92, 246, 0.3); }
+</style>
+</head>
+<body class="flex flex-col lg:flex-row">
+
+  <!-- SIDEBAR -->
+  <aside class="w-full lg:w-72 glass border-r border-white/5 flex flex-col z-20 lg:h-screen lg:sticky lg:top-0">
+    <div class="p-6 border-b border-white/5">
+      <h1 class="text-2xl font-black gradient-text tracking-tight">🚀 NEXUS ULTRA</h1>
+      <p class="text-xs text-slate-400 mt-1">Trillion-Scale Execution Engine</p>
+      <div class="mt-3 text-xs text-slate-500">
+        <div class="flex justify-between"><span>System Status:</span> <span class="text-green-400 font-semibold">● ACTIVE</span></div>
+        <div class="flex justify-between mt-1"><span>Last Sync:</span> <span class="text-slate-300" id="last-sync">Just now</span></div>
+      </div>
+    </div>
+    
+    <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+      <button onclick="switchTab('dashboard')" class="tab-btn active w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 flex items-center gap-3">
+        <span class="text-lg">📊</span> Dashboard
+      </button>
+      <button onclick="switchTab('calendar')" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 flex items-center gap-3">
+        <span class="text-lg">📅</span> Calendar & Tasks
+      </button>
+      <button onclick="switchTab('operations')" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 flex items-center gap-3">
+        <span class="text-lg">⚡</span> Operations Hub
+      </button>
+      <button onclick="switchTab('cashflow')" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 flex items-center gap-3">
+        <span class="text-lg">💰</span> Cash Flow & Accounts
+      </button>
+      <button onclick="switchTab('suggestions')" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 flex items-center gap-3">
+        <span class="text-lg">💡</span> AI Suggestions
+      </button>
+      <button onclick="switchTab('innovation')" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 flex items-center gap-3">
+        <span class="text-lg">🔬</span> Innovation Lab
+      </button>
+      <button onclick="switchTab('reports')" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 flex items-center gap-3">
+        <span class="text-lg">📈</span> Reports & Insights
+      </button>
+    </nav>
+    
+    <div class="p-4 border-t border-white/5">
+      <button onclick="resetSystem()" class="w-full px-4 py-2 text-xs font-medium text-red-400 hover:bg-red-500/10 rounded-lg transition">🗑️ Reset System</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 overflow-y-auto p-4 lg:p-8">
+    
+    <!-- DASHBOARD TAB -->
+    <div id="tab-dashboard" class="tab-content animate-slide-in">
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-4">
+        <div>
+          <h2 class="text-3xl font-black text-white">Executive Command Center</h2>
+          <p class="text-slate-400 text-sm mt-1">Real-time trillion-scale operations overview</p>
+        </div>
+        <div class="flex gap-3">
+          <button onclick="openModal('quickOpModal')" class="gradient-bg text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:opacity-90 transition shadow-lg">⚡ Quick Operation</button>
+          <button onclick="generateAISuggestion()" class="glass text-cyan-400 px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-white/10 transition">💡 Get AI Suggestion</button>
+        </div>
+      </div>
+
+      <!-- TRILLION METRICS -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="glass p-6 rounded-xl pulse-glow">
+          <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Total Revenue Generated</p>
+          <h3 class="text-3xl font-black text-white mt-2" id="dash-revenue">₹0</h3>
+          <p class="text-green-400 text-xs mt-2 flex items-center gap-1">↑ Exponential Growth</p>
+          <div class="mt-3 h-1 bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full gradient-bg" style="width: 78%"></div>
+          </div>
+        </div>
+        <div class="glass p-6 rounded-xl">
+          <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Active Operations</p>
+          <h3 class="text-3xl font-black text-white mt-2" id="dash-ops">0</h3>
+          <p class="text-cyan-400 text-xs mt-2">Currently executing</p>
+        </div>
+        <div class="glass p-6 rounded-xl">
+          <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Automations Fired</p>
+          <h3 class="text-3xl font-black text-white mt-2" id="dash-auto">0</h3>
+          <p class="text-purple-400 text-xs mt-2">Last 24 hours</p>
+        </div>
+        <div class="glass p-6 rounded-xl">
+          <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Tasks Completed Today</p>
+          <h3 class="text-3xl font-black text-white mt-2" id="dash-tasks">0</h3>
+          <p class="text-green-400 text-xs mt-2">On track</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 glass p-6 rounded-xl">
+          <h3 class="text-lg font-semibold text-white mb-4">Revenue & Execution Velocity</h3>
+          <div class="h-72"><canvas id="mainChart"></canvas></div>
+        </div>
+        <div class="glass p-6 rounded-xl">
+          <h3 class="text-lg font-semibold text-white mb-4">🔥 Live Activity Feed</h3>
+          <div id="activity-feed" class="space-y-3 max-h-72 overflow-y-auto pr-2">
+            <p class="text-slate-500 text-sm text-center py-8">No activity yet. Start executing!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TODAY'S PRIORITIES -->
+      <div class="glass p-6 rounded-xl mt-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-semibold text-white">📋 Today's Priority Actions</h3>
+          <button onclick="switchTab('calendar')" class="text-cyan-400 text-sm hover:underline">View Calendar →</button>
+        </div>
+        <div id="today-priorities" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- CALENDAR & TASKS TAB -->
+    <div id="tab-calendar" class="tab-content hidden animate-slide-in">
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 gap-4">
+        <h2 class="text-3xl font-black text-white">📅 Calendar & Daily Execution</h2>
+        <button onclick="openModal('taskModal')" class="gradient-bg text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:opacity-90 transition">+ Add Task</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Calendar -->
+        <div class="lg:col-span-2 glass p-6 rounded-xl">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-semibold text-white" id="calendar-month">December 2024</h3>
+            <div class="flex gap-2">
+              <button onclick="prevMonth()" class="glass px-3 py-1 rounded hover:bg-white/10">←</button>
+              <button onclick="nextMonth()" class="glass px-3 py-1 rounded hover:bg-white/10">→</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-7 gap-2 mb-2">
+            <div class="text-center text-xs text-slate-500 font-semibold">SUN</div>
+            <div class="text-center text-xs text-slate-500 font-semibold">MON</div>
+            <div class="text-center text-xs text-slate-500 font-semibold">TUE</div>
+            <div class="text-center text-xs text-slate-500 font-semibold">WED</div>
+            <div class="text-center text-xs text-slate-500 font-semibold">THU</div>
+            <div class="text-center text-xs text-slate-500 font-semibold">FRI</div>
+            <div class="text-center text-xs text-slate-500 font-semibold">SAT</div>
+          </div>
+          <div id="calendar-grid" class="grid grid-cols-7 gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Today's Tasks -->
+        <div class="glass p-6 rounded-xl">
+          <h3 class="text-lg font-semibold text-white mb-4">Today's Tasks</h3>
+          <div id="today-tasks" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+            <p class="text-slate-500 text-sm text-center py-8">No tasks for today</p>
+          </div>
+          <button onclick="openModal('taskModal')" class="w-full mt-4 glass text-cyan-400 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition">+ Add Task</button>
+        </div>
+      </div>
+
+      <!-- AI Suggestions for Today -->
+      <div class="glass p-6 rounded-xl mt-6">
+        <h3 class="text-lg font-semibold text-white mb-4">💡 AI Suggestions for Today</h3>
+        <div id="daily-suggestions" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- OPERATIONS HUB TAB -->
+    <div id="tab-operations" class="tab-content hidden animate-slide-in">
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 gap-4">
+        <h2 class="text-3xl font-black text-white">⚡ Operations Hub</h2>
+        <button onclick="openModal('opModal')" class="gradient-bg text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:opacity-90 transition">+ Create Operation</button>
+      </div>
+
+      <div class="glass rounded-xl overflow-hidden">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-white/5 text-slate-400 uppercase text-xs">
+            <tr>
+              <th class="p-4">Operation</th>
+              <th class="p-4">Platform</th>
+              <th class="p-4">Revenue Linked</th>
+              <th class="p-4">Status</th>
+              <th class="p-4 text-right">One-Click Action</th>
+            </tr>
+          </thead>
+          <tbody id="ops-table" class="divide-y divide-white/5">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Automation Suggestions -->
+      <div class="glass p-6 rounded-xl mt-6">
+        <h3 class="text-lg font-semibold text-white mb-4">🤖 Suggested Automations</h3>
+        <div id="auto-suggestions" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- CASH FLOW TAB -->
+    <div id="tab-cashflow" class="tab-content hidden animate-slide-in">
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 gap-4">
+        <h2 class="text-3xl font-black text-white">💰 Cash Flow & Accounts</h2>
+        <button onclick="openModal('invoiceModal')" class="gradient-bg text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:opacity-90 transition">+ Generate Invoice</button>
+      </div>
+
+      <!-- Account Overview -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="glass p-6 rounded-xl border-l-4 border-green-500">
+          <p class="text-slate-400 text-xs uppercase">Operating Account</p>
+          <h3 class="text-2xl font-black text-white mt-2" id="acc-operating">₹0</h3>
+          <p class="text-green-400 text-xs mt-2">Liquid cash available</p>
+        </div>
+        <div class="glass p-6 rounded-xl border-l-4 border-blue-500">
+          <p class="text-slate-400 text-xs uppercase">Investment Portfolio</p>
+          <h3 class="text-2xl font-black text-white mt-2" id="acc-invest">₹0</h3>
+          <p class="text-blue-400 text-xs mt-2">Long-term holdings</p>
+        </div>
+        <div class="glass p-6 rounded-xl border-l-4 border-purple-500">
+          <p class="text-slate-400 text-xs uppercase">Pending Receivables</p>
+          <h3 class="text-2xl font-black text-white mt-2" id="acc-pending">₹0</h3>
+          <p class="text-yellow-400 text-xs mt-2">Awaiting payment</p>
+        </div>
+      </div>
+
+      <!-- Invoices Table -->
+      <div class="glass rounded-xl overflow-hidden">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-white/5 text-slate-400 uppercase text-xs">
+            <tr>
+              <th class="p-4">Invoice ID</th>
+              <th class="p-4">Client</th>
+              <th class="p-4">Amount</th>
+              <th class="p-4">Status</th>
+              <th class="p-4 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="inv-table" class="divide-y divide-white/5">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Cash Flow Chart -->
+      <div class="glass p-6 rounded-xl mt-6">
+        <h3 class="text-lg font-semibold text-white mb-4">Cash Flow Trend</h3>
+        <div class="h-64"><canvas id="cashflowChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- AI SUGGESTIONS TAB -->
+    <div id="tab-suggestions" class="tab-content hidden animate-slide-in">
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 gap-4">
+        <h2 class="text-3xl font-black text-white">💡 AI-Powered Suggestions</h2>
+        <button onclick="generateAISuggestion()" class="gradient-bg text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:opacity-90 transition">🔄 Generate New Suggestion</button>
+      </div>
+
+      <div id="suggestions-list" class="space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- INNOVATION LAB TAB -->
+    <div id="tab-innovation" class="tab-content hidden animate-slide-in">
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 gap-4">
+        <h2 class="text-3xl font-black text-white">🔬 Innovation Lab</h2>
+        <button onclick="discoverInnovation()" class="gradient-bg text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:opacity-90 transition">✨ Discover New Process</button>
+      </div>
+
+      <div class="glass p-6 rounded-xl mb-6">
+        <h3 class="text-lg font-semibold text-white mb-4">🚀 Discovered Innovations</h3>
+        <div id="innovations-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="glass p-6 rounded-xl">
+        <h3 class="text-lg font-semibold text-white mb-4">💡 Innovation Ideas Pipeline</h3>
+        <div id="ideas-pipeline" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTS TAB -->
+    <div id="tab-reports" class="tab-content hidden animate-slide-in">
+      <h2 class="text-3xl font-black text-white mb-6">📈 Reports & Insights</h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass p-6 rounded-xl">
+          <h3 class="text-lg font-semibold text-white mb-4">Revenue Breakdown</h3>
+          <div class="h-64"><canvas id="revenueChart"></canvas></div>
+        </div>
+        <div class="glass p-6 rounded-xl">
+          <h3 class="text-lg font-semibold text-white mb-4">Execution Efficiency</h3>
+          <div class="h-64"><canvas id="efficiencyChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="glass p-6 rounded-xl mt-6">
+        <h3 class="text-lg font-semibold text-white mb-4">📊 Key Insights</h3>
+        <div id="insights-list" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODALS -->
+  <!-- Quick Operation Modal -->
+  <div id="quickOpModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="glass-dark w-full max-w-md p-6 rounded-2xl border border-white/10">
+      <h3 class="text-xl font-bold text-white mb-4">⚡ Quick Operation</h3>
+      <input type="text" id="quickOpName" placeholder="Operation Name" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white mb-3 focus:border-cyan-500 outline-none">
+      <select id="quickOpPlatform" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white mb-3 focus:border-cyan-500 outline-none">
+        <option value="internal">Internal System</option>
+        <option value="razorpay">Razorpay</option>
+        <option value="zapier">Zapier</option>
+        <option value="custom">Custom Platform</option>
+      </select>
+      <input type="number" id="quickOpRevenue" placeholder="Expected Revenue (₹)" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white mb-4 focus:border-cyan-500 outline-none">
+      <div class="flex gap-3">
+        <button onclick="closeModal('quickOpModal')" class="flex-1 py-3 rounded-lg text-slate-300 hover:bg-white/5 transition">Cancel</button>
+        <button onclick="createQuickOperation()" class="flex-1 gradient-bg text-white font-bold py-3 rounded-lg hover:opacity-90 transition">Execute</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Modal -->
+  <div id="taskModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="glass-dark w-full max-w-md p-6 rounded-2xl border border-white/10">
+      <h3 class="text-xl font-bold text-white mb-4">📅 Add Task</h3>
+      <input type="text" id="taskName" placeholder="Task Name" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white mb-3 focus:border-cyan-500 outline-none">
+      <input type="date" id="taskDate" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white mb-3 focus:border-cyan-500 outline-none">
+      <select id="taskPriority" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white mb-4 focus:border-cyan-500 outline-none">
+        <option value="high">High Priority</option>
+        <option value="medium">Medium Priority</option>
+        <option value="low">Low Priority</option>
+      </select>
+      <div class="flex gap-3">
+        <button onclick="closeModal('taskModal')" class="flex-1 py-3 rounded-lg text-slate-300 hover:bg-white/5 transition">Cancel</button>
+        <button onclick="createTask()" class="flex-1 gradient-bg text-white font-bold py-3 rounded-lg hover:opacity-90 transition">Add Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Operation Modal -->
+  <div id="opModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="glass-dark w-full max-w-md p-6 rounded-2xl border border-white/10">
+      <h3 class="text-xl font-bold text-white mb-4">⚡ Create Operation</h3>
+      <input type="text" id="opName" placeholder="Operation Name" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white mb-3 focus:border-cyan-500 outline-none">
+      <select id="opPlatform" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white mb-3 focus:border-cyan-500 outline-none">
+        <option value="internal">Internal System</option>
+        <option value="razorpay">Razorpay</option>
+        <option value="zapier">Zapier</option>
+        <option value="make">Make.com</option>
+        <option value="custom">Custom Platform</option>
+      </select>
+      <input type="number" id="opRevenue" placeholder="Expected Revenue (₹)" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white mb-4 focus:border-cyan-500 outline-none">
+      <div class="flex gap-3">
+        <button onclick="closeModal('opModal')" class="flex-1 py-3 rounded-lg text-slate-300 hover:bg-white/5 transition">Cancel</button>
+        <button onclick="createOperation()" class="flex-1 gradient-bg text-white font-bold py-3 rounded-lg hover:opacity-90 transition">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Invoice Modal -->
+  <div id="invoiceModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="glass-dark w-full max-w-md p-6 rounded-2xl border border-white/10">
+      <h3 class="text-xl font-bold text-white mb-4">💰 Generate Invoice</h3>
+      <input type="text" id="invClient" placeholder="Client Name" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white mb-3 focus:border-cyan-500 outline-none">
+      <input type="number" id="invAmount" placeholder="Amount (₹)" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white mb-3 focus:border-cyan-500 outline-none">
+      <input type="text" id="invDesc" placeholder="Description" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white mb-4 focus:border-cyan-500 outline-none">
+      <div class="flex gap-3">
+        <button onclick="closeModal('invoiceModal')" class="flex-1 py-3 rounded-lg text-slate-300 hover:bg-white/5 transition">Cancel</button>
+        <button onclick="createInvoice()" class="flex-1 gradient-bg text-white font-bold py-3 rounded-lg hover:opacity-90 transition">Generate</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ==========================================
+// STATE MANAGEMENT
+// ==========================================
+const Store = {
+  get: (key, def) => JSON.parse(localStorage.getItem(`nexus_${key}`)) || def,
+  set: (key, val) => localStorage.setItem(`nexus_${key}`, JSON.stringify(val))
+};
+
+let state = {
+  operations: Store.get('operations', []),
+  tasks: Store.get('tasks', []),
+  invoices: Store.get('invoices', []),
+  suggestions: Store.get('suggestions', []),
+  innovations: Store.get('innovations', []),
+  ideas: Store.get('ideas', []),
+  activity: Store.get('activity', []),
+  currentMonth: new Date().getMonth(),
+  currentYear: new Date().getFullYear()
+};
+
+const saveState = () => {
+  Store.set('operations', state.operations);
+  Store.set('tasks', state.tasks);
+  Store.set('invoices', state.invoices);
+  Store.set('suggestions', state.suggestions);
+  Store.set('innovations', state.innovations);
+  Store.set('ideas', state.ideas);
+  Store.set('activity', state.activity);
+  renderAll();
+};
+
+// ==========================================
+// CORE FUNCTIONS
+// ==========================================
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+  document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  
+  if (tabId === 'dashboard') initCharts();
+  if (tabId === 'calendar') renderCalendar();
+  if (tabId === 'cashflow') initCashflowChart();
+  if (tabId === 'reports') initReportCharts();
+}
+
+function openModal(id) {
+  document.getElementById(id).classList.remove('hidden');
+  if (id === 'taskModal') {
+    document.getElementById('taskDate').valueAsDate = new Date();
+  }
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.add('hidden');
+}
+
+function generateId() {
+  return 'ID-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+}
+
+function addActivity(text, type = 'info') {
+  state.activity.unshift({
+    id: Date.now(),
+    text,
+    type,
+    timestamp: new Date().toLocaleString()
+  });
+  if (state.activity.length > 50) state.activity = state.activity.slice(0, 50);
+  saveState();
+}
+
+// ==========================================
+// OPERATIONS
+// ==========================================
+function createOperation() {
+  const name = document.getElementById('opName').value;
+  const platform = document.getElementById('opPlatform').value;
+  const revenue = parseFloat(document.getElementById('opRevenue').value) || 0;
+  
+  if (!name) return alert('Operation name is required');
+  
+  state.operations.push({
+    id: generateId(),
+    name,
+    platform,
+    revenue,
+    status: 'pending',
+    createdAt: new Date().toISOString()
+  });
+  
+  addActivity(`Operation "${name}" created on ${platform}`, 'success');
+  closeModal('opModal');
+  document.getElementById('opName').value = '';
+  document.getElementById('opRevenue').value = '';
+  saveState();
+}
+
+function createQuickOperation() {
+  const name = document.getElementById('quickOpName').value;
+  const platform = document.getElementById('quickOpPlatform').value;
+  const revenue = parseFloat(document.getElementById('quickOpRevenue').value) || 0;
+  
+  if (!name) return alert('Operation name is required');
+  
+  state.operations.push({
+    id: generateId(),
+    name,
+    platform,
+    revenue,
+    status: 'progress',
+    createdAt: new Date().toISOString()
+  });
+  
+  addActivity(`Quick operation "${name}" started`, 'success');
+  closeModal('quickOpModal');
+  document.getElementById('quickOpName').value = '';
+  document.getElementById('quickOpRevenue').value = '';
+  saveState();
+}
+
+function executeOperation(id) {
+  const op = state.operations.find(o => o.id === id);
+  if (op) {
+    op.status = 'completed';
+    op.completedAt = new Date().toISOString();
+    addActivity(`✅ Operation "${op.name}" completed — ₹${op.revenue.toLocaleString()} revenue generated`, 'success');
+    
+    // Generate new suggestion after completion
+    generatePostCompletionSuggestion(op);
+    saveState();
+  }
+}
+
+function generatePostCompletionSuggestion(op) {
+  const suggestions = [
+    `Scale "${op.name}" to 10x volume for exponential revenue growth`,
+    `Create automation workflow to replicate "${op.name}" across 5 platforms`,
+    `Package "${op.name}" as a productized service for recurring revenue`,
+    `License "${op.name}" methodology to 3 enterprise clients`,
+    `Build a team to execute "${op.name}" autonomously`
+  ];
+  
+  const suggestion = {
+    id: Date.now(),
+    text: suggestions[Math.floor(Math.random() * suggestions.length)],
+    relatedOp: op.id,
+    priority: 'high',
+    createdAt: new Date().toISOString()
+  };
+  
+  state.suggestions.unshift(suggestion);
+  addActivity(`💡 New suggestion generated based on completed operation`, 'info');
+}
+
+// ==========================================
+// TASKS & CALENDAR
+// ==========================================
+function createTask() {
+  const name = document.getElementById('taskName').value;
+  const date = document.getElementById('taskDate').value;
+  const priority = document.getElementById('taskPriority').value;
+  
+  if (!name || !date) return alert('Task name and date are required');
+  
+  state.tasks.push({
+    id: generateId(),
+    name,
+    date,
+    priority,
+    completed: false,
+    createdAt: new Date().toISOString()
+  });
+  
+  addActivity(`Task "${name}" scheduled for ${date}`, 'info');
+  closeModal('taskModal');
+  document.getElementById('taskName').value = '';
+  saveState();
+}
+
+function toggleTask(id) {
+  const task = state.tasks.find(t => t.id === id);
+  if (task) {
+    task.completed = !task.completed;
+    if (task.completed) {
+      addActivity(`✅ Task "${task.name}" completed`, 'success');
+      generateTaskCompletionSuggestion(task);
+    }
+    saveState();
+  }
+}
+
+function generateTaskCompletionSuggestion(task) {
+  const suggestions = [
+    `Break down "${task.name}" into 3 smaller tasks for faster execution`,
+    `Automate "${task.name}" using Zapier or Make.com`,
+    `Delegate "${task.name}" to a team member or VA`,
+    `Create a template for "${task.name}" to save time in future`
+  ];
+  
+  state.suggestions.unshift({
+    id: Date.now(),
+    text: suggestions[Math.floor(Math.random() * suggestions.length)],
+    relatedTask: task.id,
+    priority: 'medium',
+    createdAt: new Date().toISOString()
+  });
+}
+
+function renderCalendar() {
+  const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  document.getElementById('calendar-month').textContent = `${monthNames[state.currentMonth]} ${state.currentYear}`;
+  
+  const firstDay = new Date(state.currentYear, state.currentMonth, 1).getDay();
+  const daysInMonth = new Date(state.currentYear, state.currentMonth + 1, 0).getDate();
+  const today = new Date();
+  
+  let html = '';
+  
+  // Empty cells for days before first day
+  for (let i = 0; i < firstDay; i++) {
+    html += '<div></div>';
+  }
+  
+  // Days of month
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dateStr = `${state.currentYear}-${String(state.currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const hasTask = state.tasks.some(t => t.date === dateStr);
+    const isToday = today.getDate() === day && today.getMonth() === state.currentMonth && today.getFullYear() === state.currentYear;
+    
+    html += `
+      <div class="calendar-day glass ${hasTask ? 'has-task' : ''} ${isToday ? 'today' : ''}" onclick="showDayTasks('${dateStr}')">
+        <span class="text-sm font-semibold">${day}</span>
+      </div>
+    `;
+  }
+  
+  document.getElementById('calendar-grid').innerHTML = html;
+  renderTodayTasks();
+  renderDailySuggestions();
+}
+
+function prevMonth() {
+  state.currentMonth--;
+  if (state.currentMonth < 0) {
+    state.currentMonth = 11;
+    state.currentYear--;
+  }
+  renderCalendar();
+}
+
+function nextMonth() {
+  state.currentMonth++;
+  if (state.currentMonth > 11) {
+    state.currentMonth = 0;
+    state.currentYear++;
+  }
+  renderCalendar();
+}
+
+function showDayTasks(dateStr) {
+  const dayTasks = state.tasks.filter(t => t.date === dateStr);
+  alert(`Tasks for ${dateStr}:\n\n${dayTasks.map(t => `${t.completed ? '✓' : '○'} ${t.name} (${t.priority})`).join('\n') || 'No tasks scheduled'}`);
+}
+
+function renderTodayTasks() {
+  const today = new Date().toISOString().split('T')[0];
+  const todayTasks = state.tasks.filter(t => t.date === today);
+  
+  const container = document.getElementById('today-tasks');
+  if (todayTasks.length === 0) {
+    container.innerHTML = '<p class="text-slate-500 text-sm text-center py-8">No tasks for today</p>';
+    return;
+  }
+  
+  container.innerHTML = todayTasks.map(task => `
+    <div class="task-item glass p-3 rounded-lg ${task.completed ? 'completed' : ''}">
+      <div class="flex items-start gap-3">
+        <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask('${task.id}')" class="mt-1 w-4 h-4 rounded">
+        <div class="flex-1">
+          <p class="task-text text-sm font-medium text-white">${task.name}</p>
+          <span class="text-xs px-2 py-0.5 rounded ${task.priority === 'high' ? 'bg-red-500/20 text-red-400' : task.priority === 'medium' ? 'bg-yellow-500/20 text-yellow-400' : 'bg-green-500/20 text-green-400'}">${task.priority}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderDailySuggestions() {
+  const suggestions = [
+    { text: 'Focus on high-revenue operations first', icon: '💰' },
+    { text: 'Automate repetitive tasks to save 2+ hours daily', icon: '🤖' },
+    { text: 'Reach out to 3 potential clients today', icon: '📞' },
+    { text: 'Review and optimize your top-performing operation', icon: '📊' }
+  ];
+  
+  document.getElementById('daily-suggestions').innerHTML = suggestions.map(s => `
+    <div class="suggestion-card glass p-4 rounded-lg">
+      <div class="flex items-start gap-3">
+        <span class="text-2xl">${s.icon}</span>
+        <p class="text-sm text-slate-300">${s.text}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ==========================================
+// INVOICES & PAYMENTS
+// ==========================================
+function createInvoice() {
+  const client = document.getElementById('invClient').value;
+  const amount = parseFloat(document.getElementById('invAmount').value);
+  const desc = document.getElementById('invDesc').value;
+  
+  if (!client || !amount) return alert('Client and amount are required');
+  
+  state.invoices.push({
+    id: generateId(),
+    client,
+    amount,
+    desc,
+    status: 'pending',
+    createdAt: new Date().toISOString()
+  });
+  
+  addActivity(`Invoice generated for ${client} — ₹${amount.toLocaleString()}`, 'info');
+  closeModal('invoiceModal');
+  document.getElementById('invClient').value = '';
+  document.getElementById('invAmount').value = '';
+  document.getElementById('invDesc').value = '';
+  saveState();
+}
+
+function processPayment(invId) {
+  const inv = state.invoices.find(i => i.id === invId);
+  if (!inv) return;
+
+  const options = {
+    key: "rzp_test_1DP5mmOlF5G5ag",
+    amount: inv.amount * 100,
+    currency: "INR",
+    name: "Nexus Ultra Engine",
+    description: inv.desc || "Service Invoice",
+    handler: function (response) {
+      inv.status = 'paid';
+      inv.paymentId = response.razorpay_payment_id;
+      inv.paidAt = new Date().toISOString();
+      
+      addActivity(`💰 Payment received: ₹${inv.amount.toLocaleString()} from ${inv.client}`, 'success');
+      
+      // Link to operation if exists
+      const linkedOp = state.operations.find(o => o.name.includes(inv.client));
+      if (linkedOp && linkedOp.status !== 'completed') {
+        linkedOp.status = 'completed';
+        addActivity(`✅ Linked operation "${linkedOp.name}" auto-completed`, 'success');
+      }
+      
+      saveState();
+      alert(`✅ Payment Successful!\nPayment ID: ${response.razorpay_payment_id}`);
+    },
+    prefill: { name: inv.client, email: "client@example.com", contact: "9999999999" },
+    theme: { color: "#06b6d4" }
+  };
+
+  try {
+    const rzp = new Razorpay(options);
+    rzp.open();
+  } catch (e) {
+    inv.status = 'paid';
+    inv.paymentId = 'SIMULATED-' + generateId();
+    addActivity(`💰 Simulated payment: ₹${inv.amount.toLocaleString()} from ${inv.client}`, 'success');
+    saveState();
+    alert(`✅ Simulated Payment Successful!`);
+  }
+}
+
+// ==========================================
+// AI SUGGESTIONS
+// ==========================================
+function generateAISuggestion() {
+  const templates = [
+    { text: 'Launch a subscription model for your top service — recurring revenue grows 3x faster than one-time sales', priority: 'high', category: 'Revenue' },
+    { text: 'Create a referral program — customers who refer others spend 200% more', priority: 'high', category: 'Growth' },
+    { text: 'Automate client onboarding with Zapier — save 5+ hours per client', priority: 'medium', category: 'Automation' },
+    { text: 'Bundle your top 3 services into a premium package — increases average order value by 40%', priority: 'high', category: 'Revenue' },
+    { text: 'Build a content marketing funnel — attracts 10x more leads than cold outreach', priority: 'medium', category: 'Marketing' },
+    { text: 'Implement upsell automation at checkout — increases revenue by 15-30%', priority: 'high', category: 'Revenue' },
+    { text: 'Create a customer success playbook — reduces churn by 50%', priority: 'medium', category: 'Retention' },
+    { text: 'Launch a limited-time offer — creates urgency and boosts sales by 200%', priority: 'high', category: 'Sales' }
+  ];
+  
+  const suggestion = templates[Math.floor(Math.random() * templates.length)];
+  
+  state.suggestions.unshift({
+    id: Date.now(),
+    text: suggestion.text,
+    priority: suggestion.priority,
+    category: suggestion.category,
+    createdAt: new Date().toISOString()
+  });
+  
+  addActivity(`💡 New AI suggestion generated`, 'info');
+  saveState();
+}
+
+// ==========================================
+// INNOVATION LAB
+// ==========================================
+function discoverInnovation() {
+  const innovations = [
+    { title: 'AI-Powered Client Matching', desc: 'Use machine learning to automatically match clients with the perfect service based on their needs', impact: 'High', effort: 'Medium' },
+    { title: 'Blockchain Verification System', desc: 'Implement blockchain for tamper-proof service delivery verification', impact: 'High', effort: 'High' },
+    { title: 'Predictive Revenue Forecasting', desc: 'AI model that predicts revenue 90 days in advance with 95% accuracy', impact: 'High', effort: 'Medium' },
+    { title: 'Automated Quality Assurance', desc: 'AI system that monitors service delivery and flags issues before clients notice', impact: 'Medium', effort: 'Low' },
+    { title: 'Dynamic Pricing Engine', desc: 'Real-time pricing optimization based on demand, competition, and client value', impact: 'High', effort: 'Medium' }
+  ];
+  
+  const innovation = innovations[Math.floor(Math.random() * innovations.length)];
+  
+  state.innovations.unshift({
+    id: Date.now(),
+    ...innovation,
+    discoveredAt: new Date().toISOString()
+  });
+  
+  addActivity(`🔬 New innovation discovered: ${innovation.title}`, 'success');
+  saveState();
+}
+
+// ==========================================
+// RENDERING
+// ==========================================
+function renderAll() {
+  renderDashboard();
+  renderOperations();
+  renderInvoices();
+  renderSuggestions();
+  renderInnovations();
+  renderActivityFeed();
+  renderTodayPriorities();
+  renderAutoSuggestions();
+  renderInsights();
+  updateAccounts();
+}
+
+function renderDashboard() {
+  const totalRevenue = state.invoices.filter(i => i.status === 'paid').reduce((sum, i) => sum + i.amount, 0);
+  const activeOps = state.operations.filter(o => o.status === 'progress').length;
+  const todayTasks = state.tasks.filter(t => t.date === new Date().toISOString().split('T')[0] && t.completed).length;
+  
+  document.getElementById('dash-revenue').textContent = `₹${totalRevenue.toLocaleString()}`;
+  document.getElementById('dash-ops').textContent = activeOps;
+  document.getElementById('dash-auto').textContent = state.activity.filter(a => a.timestamp.includes(new Date().toLocaleDateString())).length;
+  document.getElementById('dash-tasks').textContent = todayTasks;
+}
+
+function renderOperations() {
+  const tbody = document.getElementById('ops-table');
+  if (state.operations.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-slate-500">No operations yet</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = state.operations.map(op => {
+    const statusClass = op.status === 'completed' ? 'status-completed' : op.status === 'progress' ? 'status-progress' : 'status-pending';
+    
+    return `
+      <tr class="hover:bg-white/5 transition">
+        <td class="p-4 font-medium text-white">${op.name}</td>
+        <td class="p-4 text-slate-400">${op.platform}</td>
+        <td class="p-4 text-green-400 font-semibold">₹${op.revenue.toLocaleString()}</td>
+        <td class="p-4"><span class="status-badge ${statusClass}">${op.status}</span></td>
+        <td class="p-4 text-right">
+          ${op.status !== 'completed' ? `<button onclick="executeOperation('${op.id}')" class="gradient-success text-white text-xs font-bold px-3 py-1.5 rounded hover:opacity-90 transition">✓ Execute</button>` : '<span class="text-green-400 text-xs">✓ Completed</span>'}
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderInvoices() {
+  const tbody = document.getElementById('inv-table');
+  if (state.invoices.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-slate-500">No invoices yet</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = state.invoices.map(inv => {
+    const isPaid = inv.status === 'paid';
+    return `
+      <tr class="hover:bg-white/5 transition">
+        <td class="p-4 font-mono text-xs text-slate-400">${inv.id}</td>
+        <td class="p-4 font-medium text-white">${inv.client}</td>
+        <td class="p-4 text-white font-semibold">₹${inv.amount.toLocaleString()}</td>
+        <td class="p-4"><span class="status-badge ${isPaid ? 'status-completed' : 'status-pending'}">${isPaid ? 'Paid' : 'Pending'}</span></td>
+        <td class="p-4 text-right">
+          ${!isPaid ? `<button onclick="processPayment('${inv.id}')" class="gradient-bg text-white text-xs font-bold px-3 py-1.5 rounded hover:opacity-90 transition">Pay Now</button>` : `<span class="text-xs text-slate-500">${inv.paymentId}</span>`}
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderSuggestions() {
+  const container = document.getElementById('suggestions-list');
+  if (state.suggestions.length === 0) {
+    container.innerHTML = '<p class="text-slate-500 text-center py-8">No suggestions yet. Click "Generate New Suggestion" to get started.</p>';
+    return;
+  }
+  
+  container.innerHTML = state.suggestions.map(s => `
+    <div class="suggestion-card glass p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-3">
+        <span class="text-xs px-2 py-1 rounded ${s.priority === 'high' ? 'bg-red-500/20 text-red-400' : 'bg-yellow-500/20 text-yellow-400'}">${s.priority} priority</span>
+        ${s.category ? `<span class="text-xs px-2 py-1 rounded bg-purple-500/20 text-purple-400">${s.category}</span>` : ''}
+      </div>
+      <p class="text-slate-200 text-sm">${s.text}</p>
+      <div class="flex gap-2 mt-4">
+        <button class="glass text-cyan-400 text-xs px-3 py-1.5 rounded hover:bg-white/10 transition">✓ Accept</button>
+        <button class="glass text-slate-400 text-xs px-3 py-1.5 rounded hover:bg-white/10 transition">Dismiss</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderInnovations() {
+  const container = document.getElementById('innovations-list');
+  if (state.innovations.length === 0) {
+    container.innerHTML = '<p class="text-slate-500 text-center py-8 col-span-2">No innovations discovered yet. Click "Discover New Process" to start.</p>';
+    return;
+  }
+  
+  container.innerHTML = state.innovations.map(inn => `
+    <div class="innovation-card p-5 rounded-xl">
+      <h4 class="font-bold text-white mb-2">${inn.title}</h4>
+      <p class="text-slate-400 text-sm mb-3">${inn.desc}</p>
+      <div class="flex gap-2">
+        <span class="text-xs px-2 py-1 rounded bg-green-500/20 text-green-400">Impact: ${inn.impact}</span>
+        <span class="text-xs px-2 py-1 rounded bg-blue-500/20 text-blue-400">Effort: ${inn.effort}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderActivityFeed() {
+  const container = document.getElementById('activity-feed');
+  if (state.activity.length === 0) {
+    container.innerHTML = '<p class="text-slate-500 text-sm text-center py-8">No activity yet. Start executing!</p>';
+    return;
+  }
+  
+  container.innerHTML = state.activity.slice(0, 10).map(a => `
+    <div class="flex items-start gap-3 text-sm p-3 rounded-lg bg-white/5 border border-white/5">
+      <div class="w-2 h-2 rounded-full ${a.type === 'success' ? 'bg-green-400' : a.type === 'info' ? 'bg-cyan-400' : 'bg-yellow-400'} mt-1.5 flex-shrink-0"></div>
+      <div class="flex-1">
+        <p class="text-slate-200">${a.text}</p>
+        <p class="text-slate-500 text-xs mt-1">${a.timestamp}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTodayPriorities() {
+  const today = new Date().toISOString().split('T')[0];
+  const todayTasks = state.tasks.filter(t => t.date === today && !t.completed).slice(0, 3);
+  
+  const container = document.getElementById('today-priorities');
+  if (todayTasks.length === 0) {
+    container.innerHTML = '<p class="text-slate-500 text-sm col-span-3 text-center py-4">No priorities for today. Add tasks in Calendar.</p>';
+    return;
+  }
+  
+  container.innerHTML = todayTasks.map(task => `
+    <div class="glass p-4 rounded-lg border-l-4 ${task.priority === 'high' ? 'border-red-500' : task.priority === 'medium' ? 'border-yellow-500' : 'border-green-500'}">
+      <p class="text-sm font-medium text-white mb-2">${task.name}</p>
+      <span class="text-xs px-2 py-0.5 rounded ${task.priority === 'high' ? 'bg-red-500/20 text-red-400' : task.priority === 'medium' ? 'bg-yellow-500/20 text-yellow-400' : 'bg-green-500/20 text-green-400'}">${task.priority}</span>
+    </div>
+  `).join('');
+}
+
+function renderAutoSuggestions() {
+  const suggestions = [
+    { title: 'Auto-Complete Operations', desc: 'Mark operations as complete when payment is received', action: 'Enable' },
+    { title: 'Daily Task Reminders', desc: 'Send email reminders for pending tasks', action: 'Configure' },
+    { title: 'Revenue Milestone Alerts', desc: 'Notify when revenue hits ₹1L, ₹5L, ₹10L', action: 'Set Up' }
+  ];
+  
+  document.getElementById('auto-suggestions').innerHTML = suggestions.map(s => `
+    <div class="glass p-4 rounded-xl">
+      <h4 class="font-semibold text-white mb-2">${s.title}</h4>
+      <p class="text-slate-400 text-xs mb-3">${s.desc}</p>
+      <button class="gradient-bg text-white text-xs font-bold px-3 py-1.5 rounded hover:opacity-90 transition">${s.action}</button>
+    </div>
+  `).join('');
+}
+
+function renderInsights() {
+  const totalRevenue = state.invoices.filter(i => i.status === 'paid').reduce((sum, i) => sum + i.amount, 0);
+  const completedOps = state.operations.filter(o => o.status === 'completed').length;
+  const completedTasks = state.tasks.filter(t => t.completed).length;
+  
+  const insights = [
+    { title: 'Revenue Growth', text: `Total revenue generated: ₹${totalRevenue.toLocaleString()}`, trend: 'up' },
+    { title: 'Execution Rate', text: `${completedOps} operations completed successfully`, trend: 'up' },
+    { title: 'Task Completion', text: `${completedTasks} tasks completed — ${Math.round((completedTasks / Math.max(state.tasks.length, 1)) * 100)}% completion rate`, trend: completedTasks > 5 ? 'up' : 'neutral' },
+    { title: 'Automation Impact', text: `${state.activity.length} automated actions executed`, trend: 'up' }
+  ];
+  
+  document.getElementById('insights-list').innerHTML = insights.map(i => `
+    <div class="glass p-4 rounded-lg flex items-center justify-between">
+      <div>
+        <p class="text-sm font-semibold text-white">${i.title}</p>
+        <p class="text-slate-400 text-xs mt-1">${i.text}</p>
+      </div>
+      <span class="text-2xl">${i.trend === 'up' ? '📈' : i.trend === 'down' ? '📉' : '➡️'}</span>
+    </div>
+  `).join('');
+}
+
+function updateAccounts() {
+  const paid = state.invoices.filter(i => i.status === 'paid').reduce((sum, i) => sum + i.amount, 0);
+  const pending = state.invoices.filter(i => i.status === 'pending').reduce((sum, i) => sum + i.amount, 0);
+  
+  document.getElementById('acc-operating').textContent = `₹${(paid * 0.6).toLocaleString()}`;
+  document.getElementById('acc-invest').textContent = `₹${(paid * 0.4).toLocaleString()}`;
+  document.getElementById('acc-pending').textContent = `₹${pending.toLocaleString()}`;
+}
+
+// ==========================================
+// CHARTS
+// ==========================================
+let mainChartInstance = null;
+let cashflowChartInstance = null;
+let revenueChartInstance = null;
+let efficiencyChartInstance = null;
+
+function initCharts() {
+  const ctx = document.getElementById('mainChart');
+  if (!ctx) return;
+  
+  if (mainChartInstance) mainChartInstance.destroy();
+  
+  const labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+  const revenueData = [15000, 28000, 42000, state.invoices.filter(i => i.status === 'paid').reduce((sum, i) => sum + i.amount, 0) || 65000];
+  const opsData = [3, 5, 8, state.operations.length || 12];
+  
+  mainChartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        { label: 'Revenue (₹)', data: revenueData, borderColor: '#06b6d4', backgroundColor: 'rgba(6, 182, 212, 0.1)', fill: true, tension: 0.4 },
+        { label: 'Operations', data: opsData, borderColor: '#8b5cf6', borderDash: [5, 5], tension: 0.4, yAxisID: 'y1' }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: '#94a3b8' } } },
+      scales: {
+        y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+        y1: { position: 'right', ticks: { color: '#94a3b8' }, grid: { display: false } },
+        x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+      }
+    }
+  });
+}
+
+function initCashflowChart() {
+  const ctx = document.getElementById('cashflowChart');
+  if (!ctx) return;
+  
+  if (cashflowChartInstance) cashflowChartInstance.destroy();
+  
+  const income = state.invoices.filter(i => i.status === 'paid').reduce((sum, i) => sum + i.amount, 0);
+  const pending = state.invoices.filter(i => i.status === 'pending').reduce((sum, i) => sum + i.amount, 0);
+  
+  cashflowChartInstance = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Received', 'Pending', 'Projected'],
+      datasets: [{
+        label: 'Cash Flow (₹)',
+        data: [income, pending, income * 1.5],
+        backgroundColor: ['#10b981', '#f59e0b', '#8b5cf6']
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: '#94a3b8' } } },
+      scales: {
+        y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+        x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+      }
+    }
+  });
+}
+
+function initReportCharts() {
+  // Revenue Chart
+  const ctx1 = document.getElementById('revenueChart');
+  if (ctx1) {
+    if (revenueChartInstance) revenueChartInstance.destroy();
+    
+    const platformRevenue = {};
+    state.operations.forEach(op => {
+      if (op.status === 'completed') {
+        platformRevenue[op.platform] = (platformRevenue[op.platform] || 0) + op.revenue;
+      }
+    });
+    
+    revenueChartInstance = new Chart(ctx1, {
+      type: 'doughnut',
+      data: {
+        labels: Object.keys(platformRevenue).length ? Object.keys(platformRevenue) : ['No Data'],
+        datasets: [{
+          data: Object.keys(platformRevenue).length ? Object.values(platformRevenue) : [1],
+          backgroundColor: ['#06b6d4', '#8b5cf6', '#ec4899', '#10b981', '#f59e0b']
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'right', labels: { color: '#94a3b8' } } }
+      }
+    });
+  }
+  
+  // Efficiency Chart
+  const ctx2 = document.getElementById('efficiencyChart');
+  if (ctx2) {
+    if (efficiencyChartInstance) efficiencyChartInstance.destroy();
+    
+    const completed = state.operations.filter(o => o.status === 'completed').length;
+    const pending = state.operations.filter(o => o.status === 'pending').length;
+    const progress = state.operations.filter(o => o.status === 'progress').length;
+    
+    efficiencyChartInstance = new Chart(ctx2, {
+      type: 'bar',
+      data: {
+        labels: ['Completed', 'In Progress', 'Pending'],
+        datasets: [{
+          label: 'Operations',
+          data: [completed, progress, pending],
+          backgroundColor: ['#10b981', '#06b6d4', '#f59e0b']
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#94a3b8' } } },
+        scales: {
+          y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+          x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+        }
+      }
+    });
+  }
+}
+
+function resetSystem() {
+  if (confirm('Are you sure? This will delete all data.')) {
+    localStorage.clear();
+    location.reload();
+  }
+}
+
+// Initialize
+window.addEventListener('DOMContentLoaded', () => {
+  renderAll();
+  renderCalendar();
+  initCharts();
+});
+</script>
+</body>
+</html>
